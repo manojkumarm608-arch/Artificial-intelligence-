@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Artificial Intelligence</title>
+
+<style>
+
+/* =========================
+   BASIC SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: white;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(0, 255, 255, 0.18),
+            transparent 27%
+        ),
+
+        radial-gradient(
+            circle at 85% 70%,
+            rgba(160, 0, 255, 0.20),
+            transparent 30%
+        ),
+
+        linear-gradient(
+            150deg,
+            #02030a,
+            #071322,
+            #03010a
+        );
+}
+
+
+/* =========================
+   NEON GRID
+========================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.3;
+
+    background-image:
+        linear-gradient(
+            rgba(0,255,255,0.06) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(0,255,255,0.06) 1px,
+            transparent 1px
+        );
+
+    background-size: 40px 40px;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 16px 7%;
+
+    background: rgba(2,4,12,0.88);
+
+    backdrop-filter: blur(10px);
+
+    border-bottom:
+        1px solid rgba(0,247,255,0.3);
+}
+
+.logo {
+    font-weight: bold;
+
+    color: #00f7ff;
+
+    text-shadow:
+        0 0 10px #00f7ff,
+        0 0 20px #00f7ff;
+}
+
+nav a {
+    color: #dcecff;
+
+    text-decoration: none;
+
+    margin-left: 18px;
+
+    font-size: 0.9rem;
+}
+
+nav a:hover {
+    color: #00f7ff;
+}
+
+
+/* =========================
+   SECTIONS
+========================= */
+
+section {
+    width: min(900px, 92%);
+
+    margin: auto;
+
+    padding: 70px 0;
+}
+
+
+/* =========================
+   WELCOME SCREEN
+========================= */
+
+.hero {
+    min-height: 88vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+}
+
+
+/* =========================
+   AI STICKER
+========================= */
+
+.ai-sticker {
+
+    width: 155px;
+    height: 155px;
+
+    border-radius: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 5.2rem;
+
+    margin-bottom: 25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #061b2c,
+            #1c0630
+        );
+
+    border: 2px solid #00f7ff;
+
+    box-shadow:
+        0 0 18px #00f7ff,
+        0 0 45px rgba(0,247,255,0.4);
+
+    animation:
+        float 3s ease-in-out infinite;
+}
+
+
+/* AI sticker animation */
+
+@keyframes float {
+
+    0%, 100% {
+        transform:
+            translateY(0)
+            rotate(-2deg);
+    }
+
+    50% {
+        transform:
+            translateY(-12px)
+            rotate(2deg);
+    }
+}
+
+
+/* =========================
+   BADGE
+========================= */
+
+.badge {
+
+    padding: 8px 16px;
+
+    border:
+        1px solid #b000ff;
+
+    border-radius: 30px;
+
+    color: #e7b5ff;
+
+    margin-bottom: 18px;
+
+    box-shadow:
+        0 0 15px
+        rgba(176,0,255,0.3);
+}
+
+
+/* =========================
+   MAIN HEADING
+========================= */
+
+h1 {
+
+    font-size:
+        clamp(
+            2.4rem,
+            8vw,
+            5.5rem
+        );
+
+    line-height: 1;
+}
+
+.neon {
+
+    color: #00f7ff;
+
+    text-shadow:
+        0 0 15px #00f7ff,
+        0 0 35px rgba(0,247,255,0.5);
+}
+
+.hero p {
+
+    max-width: 650px;
+
+    color: #b8c8d9;
+
+    line-height: 1.7;
+
+    margin: 22px 0 30px;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.btn {
+
+    display: inline-block;
+
+    border: none;
+
+    border-radius: 30px;
+
+    padding: 13px 23px;
+
+    background: #00f7ff;
+
+    color: #001014;
+
+    font-weight: bold;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 15px #00f7ff;
+
+    transition: 0.25s;
+}
+
+.btn:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 0 28px #00f7ff,
+        0 0 45px
+        rgba(0,247,255,0.4);
+}
+
+
+/* =========================
+   TITLES
+========================= */
+
+.title {
+
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+.title h2 {
+
+    color: #00f7ff;
+
+    text-shadow:
+        0 0 14px #00f7ff;
+
+    font-size: 2rem;
+}
+
+.title p {
+
+    color: #98aabd;
+
+    margin-top: 8px;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+
+    background:
+        rgba(5,13,27,0.88);
+
+    border:
+        1px solid
+        rgba(0,247,255,0.27);
+
+    border-radius: 22px;
+
+    padding: 27px;
+
+    box-shadow:
+        0 0 28px
+        rgba(0,247,255,0.08);
+
+    backdrop-filter: blur(8px);
+}
+
+.intro {
+
+    text-align: center;
+
+    color: #c5d1df;
+
+    line-height: 1.8;
+}
+
+
+/* =========================
+   TOPIC BUTTONS
+========================= */
+
+.topic-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+.topic-button {
+
+    width: 100%;
+
+    padding: 20px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(5,13,27,0.9);
+
+    color: white;
+
+    border:
+        1px solid
+        rgba(0,247,255,0.3);
+
+    font-size: 18px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.topic-button:hover {
+
+    border-color:
+        #00f7ff;
+
+    box-shadow:
+        0 0 20px
+        rgba(0,247,255,0.3);
+
+    transform:
+        translateY(-3px);
+}
+
+.topic-button span {
+
+    font-size: 28px;
+
+    margin-right: 12px;
+}
+
+
+/* =========================
+   TOPIC INTRODUCTIONS
+   HIDDEN BY DEFAULT
+========================= */
+
+.introduction {
+
+    display: none;
+
+    margin-top: 25px;
+
+    padding: 27px;
+
+    background:
+        rgba(5,13,27,0.92);
+
+    border:
+        1px solid #00f7ff;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 25px
+        rgba(0,247,255,0.2);
+
+    animation:
+        openTopic 0.35s ease;
+}
+
+
+/* Opening animation */
+
+@keyframes openTopic {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(10px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+.introduction h3 {
+
+    color: #00f7ff;
+
+    margin-bottom: 15px;
+
+    font-size: 1.5rem;
+}
+
+.introduction p {
+
+    color: #c5d1df;
+
+    line-height: 1.8;
+}
+
+
+/* Close button */
+
+.close-button {
+
+    margin-top: 20px;
+
+    background: transparent;
+
+    color: #00f7ff;
+
+    border:
+        1px solid #00f7ff;
+
+    box-shadow: none;
+}
+
+.close-button:hover {
+
+    background: #00f7ff;
+
+    color: #001014;
+}
+
+
+/* =========================
+   FEEDBACK
+========================= */
+
+.feedback {
+
+    text-align: center;
+}
+
+textarea {
+
+    width: 100%;
+
+    height: 130px;
+
+    margin: 18px 0;
+
+    padding: 15px;
+
+    color: white;
+
+    background: #020610;
+
+    border:
+        1px solid #34516c;
+
+    border-radius: 14px;
+
+    outline: none;
+
+    resize: vertical;
+}
+
+textarea:focus {
+
+    border-color:
+        #00f7ff;
+
+    box-shadow:
+        0 0 15px
+        rgba(0,247,255,0.2);
+}
+
+#message {
+
+    margin-top: 14px;
+
+    color: #00f7ff;
+}
+
+
+/* =========================
+   THANK YOU
+========================= */
+
+.thanks {
+
+    text-align: center;
+}
+
+.thanks h2 {
+
+    color: #d79aff;
+
+    text-shadow:
+        0 0 15px #b000ff;
+}
+
+.thanks p {
+
+    color: #aebed0;
+
+    line-height: 1.6;
+
+    margin:
+        12px 0 22px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+
+    text-align: center;
+
+    padding: 25px;
+
+    color: #6f8196;
+
+    border-top:
+        1px solid
+        rgba(0,247,255,0.15);
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px) {
+
+    nav {
+
+        padding:
+            14px 5%;
+    }
+
+    nav a {
+
+        font-size:
+            0.75rem;
+
+        margin-left:
+            8px;
+    }
+
+    .ai-sticker {
+
+        width: 125px;
+
+        height: 125px;
+
+        font-size: 4rem;
+    }
+
+    .topic-button {
+
+        font-size:
+            16px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav>
+
+    <div class="logo">
+
+        ⚡ ARTIFICIAL INTELLIGENCE
+
+    </div>
+
+    <div>
+
+        <a href="#home">
+            Home
+        </a>
+
+        <a href="#topics">
+            Topics
+        </a>
+
+        <a href="#feedback">
+            Feedback
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================
+     WELCOME SCREEN
+========================= -->
+
+<section
+    id="home"
+    class="hero"
+>
+
+    <div class="ai-sticker">
+
+        🤖
+
+    </div>
+
+
+    <div class="badge">
+
+        ARTIFICIAL INTELLIGENCE
+
+    </div>
+
+
+    <h1>
+
+        WELCOME TO
+
+        <span class="neon">
+
+            AI
+
+        </span>
+
+    </h1>
+
+
+    <p>
+
+        Discover how Artificial Intelligence
+        is changing the way we learn,
+        work, communicate and solve problems.
+
+    </p>
+
+
+    <a
+        class="btn"
+        href="#intro"
+    >
+
+        EXPLORE AI
+
+    </a>
+
+</section>
+
+
+
+<!-- =========================
+     WEBSITE INTRODUCTION
+========================= -->
+
+<section id="intro">
+
+    <div class="title">
+
+        <h2>
+            INTRODUCTION
+        </h2>
+
+        <p>
+            About this website
+        </p>
+
+    </div>
+
+
+    <div class="card intro">
+
+        <p>
+
+            Welcome to Artificial Intelligence.
+
+            This website gives a simple introduction
+            to Artificial Intelligence and some of
+            its important areas.
+
+            Select a topic below to learn more.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     AI TOPICS
+========================= -->
+
+<section id="topics">
+
+    <div class="title">
+
+        <h2>
+            EXPLORE AI TOPICS
+        </h2>
+
+        <p>
+
+            Select a topic.
+            Its introduction will open
+            only after you click it.
+
+        </p>
+
+    </div>
+
+
+    <div class="topic-list">
+
+
+        <!-- MACHINE LEARNING -->
+
+        <button
+            class="topic-button"
+            onclick="showTopic('machine')"
+        >
+
+            <span>
+                🧠
+            </span>
+
+            Machine Learning
+
+        </button>
+
+
+
+        <!-- GENERATIVE AI -->
+
+        <button
+            class="topic-button"
+            onclick="showTopic('generative')"
+        >
+
+            <span>
+                💬
+            </span>
+
+            Generative AI
+
+        </button>
+
+
+
+        <!-- COMPUTER VISION -->
+
+        <button
+            class="topic-button"
+            onclick="showTopic('vision')"
+        >
+
+            <span>
+                👁️
+            </span>
+
+            Computer Vision
+
+        </button>
+
+
+
+        <!-- ROBOTICS -->
+
+        <button
+            class="topic-button"
+            onclick="showTopic('robotics')"
+        >
+
+            <span>
+                🤖
+            </span>
+
+            Robotics & AI
+
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         MACHINE LEARNING
+    ========================= -->
+
+    <div
+        id="machine"
+        class="introduction"
+    >
+
+        <h3>
+
+            🧠 Machine Learning
+
+        </h3>
+
+
+        <p>
+
+            Machine Learning is a branch of
+            Artificial Intelligence where computers
+            learn patterns from data and use those
+            patterns to make predictions or decisions.
+
+            It is used in recommendations,
+            language technology, image analysis
+            and many other applications.
+
+        </p>
+
+
+        <button
+            class="btn close-button"
+            onclick="closeTopics()"
+        >
+
+            CLOSE
+
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         GENERATIVE AI
+    ========================= -->
+
+    <div
+        id="generative"
+        class="introduction"
+    >
+
+        <h3>
+
+            💬 Generative AI
+
+        </h3>
+
+
+        <p>
+
+            Generative AI refers to AI systems
+            that can create new content from
+            instructions.
+
+            Depending on the system, it can
+            generate text, images, computer code,
+            audio and other forms of content.
+
+        </p>
+
+
+        <button
+            class="btn close-button"
+            onclick="closeTopics()"
+        >
+
+            CLOSE
+
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         COMPUTER VISION
+    ========================= -->
+
+    <div
+        id="vision"
+        class="introduction"
+    >
+
+        <h3>
+
+            👁️ Computer Vision
+
+        </h3>
+
+
+        <p>
+
+            Computer Vision helps computers
+            process and understand visual
+            information.
+
+            AI models can recognize objects,
+            classify images, understand scenes
+            and assist with many image-based tasks.
+
+        </p>
+
+
+        <button
+            class="btn close-button"
+            onclick="closeTopics()"
+        >
+
+            CLOSE
+
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         ROBOTICS
+    ========================= -->
+
+    <div
+        id="robotics"
+        class="introduction"
+    >
+
+        <h3>
+
+            🤖 Robotics & AI
+
+        </h3>
+
+
+        <p>
+
+            AI and robotics can work together
+            to create machines that respond to
+            their environment and perform tasks.
+
+            AI can help robots with perception,
+            planning, navigation and
+            decision-making.
+
+        </p>
+
+
+        <button
+            class="btn close-button"
+            onclick="closeTopics()"
+        >
+
+            CLOSE
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     FEEDBACK
+========================= -->
+
+<section id="feedback">
+
+    <div class="title">
+
+        <h2>
+            FEEDBACK
+        </h2>
+
+        <p>
+
+            Tell us what you think
+            about this website.
+
+        </p>
+
+    </div>
+
+
+    <div class="card feedback">
+
+        <textarea
+            id="feedbackText"
+            placeholder="Write your feedback here..."
+        ></textarea>
+
+
+        <br>
+
+
+        <button
+            class="btn"
+            onclick="sendFeedback()"
+        >
+
+            SUBMIT FEEDBACK
+
+        </button>
+
+
+        <div id="message"></div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     THANK YOU
+========================= -->
+
+<section>
+
+    <div class="card thanks">
+
+        <h2>
+
+            THANK YOU FOR VISITING! ✨
+
+        </h2>
+
+
+        <p>
+
+            Thank you for exploring
+            Artificial Intelligence.
+
+            We hope this website helped you
+            understand some basic areas of AI.
+
+        </p>
+
+
+        <a
+            class="btn"
+            href="#home"
+        >
+
+            VISIT AGAIN
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 Artificial Intelligence |
+    Educational Website
+
+</footer>
+
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+
+/*
+==================================================
+TOPIC INTRODUCTION SYSTEM
+==================================================
+
+The introductions are hidden when the website opens.
+
+When the visitor clicks a topic:
+
+1. All topic introductions are closed.
+2. The selected introduction opens.
+3. The page scrolls to that introduction.
+
+Therefore, no topic introduction appears
+until the visitor selects a topic.
+*/
+
+
+function showTopic(topicId) {
+
+
+    // Find all introductions
+
+    const introductions =
+        document.querySelectorAll(
+            ".introduction"
+        );
+
+
+    // Hide all introductions
+
+    introductions.forEach(
+        function(introduction) {
+
+            introduction.style.display =
+                "none";
+
+        }
+    );
+
+
+    // Find the selected introduction
+
+    const selected =
+        document.getElementById(
+            topicId
+        );
+
+
+    // Open selected introduction
+
+    selected.style.display =
+        "block";
+
+
+    // Scroll to selected introduction
+
+    selected.scrollIntoView({
+
+        behavior: "smooth",
+
+        block: "center"
+
+    });
+
+}
+
+
+
+/*
+==================================================
+CLOSE TOPICS
+==================================================
+*/
+
+function closeTopics() {
+
+
+    const introductions =
+        document.querySelectorAll(
+            ".introduction"
+        );
+
+
+    introductions.forEach(
+        function(introduction) {
+
+            introduction.style.display =
+                "none";
+
+        }
+    );
+
+}
+
+
+
+/*
+==================================================
+FEEDBACK
+==================================================
+*/
+
+function sendFeedback() {
+
+
+    const box =
+        document.getElementById(
+            "feedbackText"
+        );
+
+
+    const message =
+        document.getElementById(
+            "message"
+        );
+
+
+    // Check empty feedback
+
+    if (
+        box.value.trim() === ""
+    ) {
+
+        message.textContent =
+            "⚠️ Please write some feedback first.";
+
+        return;
+
+    }
+
+
+    // Show success message
+
+    message.textContent =
+        "✅ Thank you for your feedback!";
+
+
+    // Clear textbox
+
+    box.value = "";
+
+}
+
+</script>
+
+
+</body>
+</html>(
